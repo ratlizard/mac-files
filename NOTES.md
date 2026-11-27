@@ -253,3 +253,11 @@ picture has one image, and grimoire's resource snapshot did not change.
 StarGrimoire's `page_check` decodes PICT 1013 as eight bands, 432 × 432.
 Grimoire copies the file in the same piece of work, and StarGrimoire copies
 it on its front `elders`, which lands after this one.
+
+## Two comments without "at once" (26 November 2026)
+
+The comments above `buildZipBytes` in `mac-export.js` and `openResourceFork`
+in `mac-resfork.js` said "at once", which the wording check flags. They now
+say "immediately" and "together" (2fe21e0). No code changed. Grimoire copied
+both (1.400.5) and StarGrimoire copied them in the same piece of work. That
+closes StarGrimoire's last two wording findings.
