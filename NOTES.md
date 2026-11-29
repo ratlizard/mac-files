@@ -261,3 +261,15 @@ in `mac-resfork.js` said "at once", which the wording check flags. They now
 say "immediately" and "together" (2fe21e0). No code changed. Grimoire copied
 both (1.400.5) and StarGrimoire copied them in the same piece of work. That
 closes StarGrimoire's last two wording findings.
+
+## Four wording findings in the music and InstallShield readers (29 November 2026)
+
+SnoidGrimoire's wording check found four phrases in its copies of
+`mac-installshield.js` and `mac-qtmusic.js`. The implode comment says
+"written independently" where it said "written afresh". The comment above
+`qtmaRender` drops an "own" and says "retains" for "keeps". The error that
+`midiToQtma` throws when it has no model tune now reads "the import has
+no tune to take the synthesizer’s name from". No code changed but that
+message. Grimoire copied both (1.401.2), and its check_all passed with them.
+SnoidGrimoire copies them in the same piece of work. The player copies them
+from grimoire in its next piece of work.
