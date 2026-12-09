@@ -273,3 +273,11 @@ no tune to take the synthesizer’s name from". No code changed but that
 message. Grimoire copied both (1.401.2), and its check_all passed with them.
 SnoidGrimoire copies them in the same piece of work. The player copies them
 from grimoire in its next piece of work.
+
+## A comment in the resource types reader (9 December 2026)
+
+The wording rules flag `belong` since 8 December 2026. The header of
+`mac-rsrc-types.js` now has "this goes beside the other mac-* modules".
+No code changed. Grimoire has the same edit, and its check_all passed with
+it. The player copied `mac-installshield.js` and `mac-qtmusic.js` from
+grimoire on the same front (`GRIMOIRE-NOTES.md`, v1.416.1).
