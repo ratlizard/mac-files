@@ -1,5 +1,5 @@
 // What this repository can check by itself, with no game's files: every
-// file in js/ loads beside the others as a page loads them, no two declare
+// file in js/ loads beside the others, as in a page, no two declare
 // the same name, and what the files write they read back. The decoders are
 // held to real archives, and to unar, by the sites that copy them (README).
 //
@@ -16,7 +16,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JS = path.join(ROOT, 'js');
 const CONTROL = process.argv.includes('--control');
 
-// The order a page loads them in: mac-bytes.js first, mac-media.js before
+// The load order in a page: mac-bytes.js first, mac-media.js before
 // mac-rsrc-types.js, mac-ppc.js before mac-ppc-asm.js; the rest need only
 // mac-bytes.js.
 const FIRST = ['mac-bytes.js', 'mac-media.js', 'mac-ppc.js'];
@@ -24,7 +24,7 @@ const files = fs.readdirSync(JS).filter(f => f.endsWith('.js')).sort();
 const order = [...FIRST, ...files.filter(f => !FIRST.includes(f))];
 const source = Object.fromEntries(files.map(f => [f, fs.readFileSync(path.join(JS, f), 'utf8')]));
 // The faults --control gives the first three: a file misnamed, a second
-// crc32, a file that does not parse. They are checked, never loaded.
+// crc32, a file with a syntax error. They are checked, never loaded.
 const extra = CONTROL ? { 'mac-x.js': '/* mac-y.js */\nfunction crc32(bytes) { return 0; }\n', 'mac-z.js': '/* mac-z.js */ function (' } : {};
 
 const results = [];
@@ -41,7 +41,7 @@ part('names', () => {
   return bad.length ? 'not named on the first line (' + bad.join(', ') + ')' : null;
 });
 
-// No top-level name in two files: a page loads them all as classic scripts,
+// No top-level name in two files: in a page they are all classic scripts,
 // so the second would silently replace the first.
 part('one name, one file', () => {
   const seen = new Map(), clash = [];
@@ -150,5 +150,5 @@ for (const r of results) {
   if (!ok) failed++;
   console.log((ok ? 'ok    ' : 'FAIL  ') + r.name.padEnd(20) + (r.why ? r.why : CONTROL ? 'the fault went uncaught' : ''));
 }
-console.log(CONTROL ? `${results.length - failed} of ${results.length} faults caught` : `${results.length - failed} of ${results.length} checks pass`);
+console.log(CONTROL ? `${results.length - failed} of ${results.length} faults caught` : `passed: ${results.length - failed} of ${results.length} checks`);
 process.exit(failed ? 1 : 0);

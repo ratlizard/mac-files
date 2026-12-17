@@ -1,8 +1,8 @@
 # mac-files
 
-Classic Mac files read, and a few written, in the browser. These are the
-files that grimoire (Cythera), StarGrimoire (EV Nova) and SnoidGrimoire
-(Zoombinis) share. Each site copies the files it uses into its `js/` folder,
+Code for reading classic Mac files in the browser, and for writing a few of
+them. These are the files that grimoire (Cythera), StarGrimoire (EV Nova)
+and SnoidGrimoire (Zoombinis) share. Each site copies the files it uses into its `js/` folder,
 and its `utilities/copies_check.mjs` checks that each copy matches this
 repository's file byte for byte.
 
@@ -33,27 +33,29 @@ globals, so a page copied to a disk still works when it is double-clicked.
 
 ## Changing a file
 
-A change is made here and copied to every site that has the file. The sites
-test the decoders on the games' archives and installers, and against The
-Unarchiver's `unar`. None of those files are in this repository. So a change
-lands here only after a site that copies the file passes its checks with the
-change copied in. Grimoire goes first if it has the file. Each other site
-that has the file copies the change in its next piece of work, and its copies
-check fails until then. Grimoire's checks on GitHub read a front's branch of
-mac-files when it has the same name as grimoire's branch. The workspace's
-`front.sh land` pushes that branch before it waits for the checks.
+A change is made here first and then copied to every site with a copy of
+the file. The decoders are tested at the sites, on the games' archives and
+installers and against The Unarchiver's `unar`, and none of those files are
+in this repository. So a change lands here only once it has passed the
+checks of a site with a copy of the file. Grimoire goes first if it has the
+file. At each other site with a copy, the change is copied in its next piece
+of work, and its copies check fails until then. Grimoire's checks on GitHub
+read a front's branch of mac-files when it has the same name as grimoire's
+branch. The workspace's `front.sh land` pushes that branch before it waits
+for the checks.
 
 `node utilities/check.mjs` is this repository's check, and it needs no game.
 It checks that the files load together and that no two declare the same name.
 It checks that what they write (a resource fork, MacBinary, a zip, PowerPC)
-reads back, and that DEFLATE from node's zlib inflates. `--control` gives each
-part a fault the check must catch.
+reads back, and that DEFLATE from node's zlib inflates. With `--control`,
+each part is given a fault that has to be caught.
 
-Several decoders were ported from other programs that read the same format.
-The StuffIt methods came from Ben Letchford's stuffit-rs, the HFS writer from
-his systemless, and StuffIt X, Compact Pro and RAR from XADMaster. A port can
-copy a bug from its source. So **a commit that fixes a decoder states whether
-the programs it was compared with have the same bug.**
+Several decoders are ports of other programs for the same formats. The
+StuffIt methods are a port of Ben Letchford's stuffit-rs, the HFS writer of
+his systemless, and StuffIt X, Compact Pro and RAR of XADMaster. A bug in the
+source can be copied with the port. So **a decoder's fix is committed with a
+note of whether the same bug is in each program the decoder was compared
+against.**
 
 `NOTES.md` is the log, newest last.
 

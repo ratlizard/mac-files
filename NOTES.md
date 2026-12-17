@@ -281,3 +281,32 @@ The wording rules flag `belong` since 8 December 2026. The header of
 No code changed. Grimoire has the same edit, and its check_all passed with
 it. The player copied `mac-installshield.js` and `mac-qtmusic.js` from
 grimoire on the same front (`GRIMOIRE-NOTES.md`, v1.416.1).
+
+## Every file through the wording rule on code as the subject (16 December 2026)
+
+The wording rule changed on 16 December 2026: code or data is never the
+subject of an action verb ("the page reads", "the archive has", "decodeCrsr
+reads"). The EV Nova session asked for mac-files to be brought under it, so
+that its copies in StarGrimoire pass. `wording-check.js` found 192 phrases
+in 20 of the 22 files, and each sentence was written again whole. The check
+now finds none.
+
+The rewording also changed the text of about 35 error messages and four
+lines a page shows. Each error is now a label and its cause, as in
+`unreadable archive (Zip64)`, `StuffIt X: unreadable stream (compressed
+with Darkhorse)` and `Unwritable indexed image (16 bits)`. The four page
+lines are a help page with no text ("No text on this page."), the LINF
+record's note, the ppat's patType note and the 68K code listing's note.
+No code changed apart from those strings. No site's code or check matches
+on the old wording. `sitx_check.mjs` matches `Darkhorse` and `not the one
+StuffIt uses`, and both are still in the messages. `utilities/check.mjs`
+now ends on `passed: 10 of 10 checks`.
+
+`node utilities/check.mjs` passed, and with `--control` it caught all ten
+faults. Grimoire copied the 19 files it has (1.419.1). Its copies check,
+version check, `sitx_check`, `cpt_check` and `pict_bits_check` passed
+locally, and the rest of its suite ran on GitHub. The player copied its
+eight and updated `www/delv/COPIES.txt`. Its `check_copies.sh` passes for
+those eight and fails on `delv-archive.js`, which grimoire changed for
+Play as on 9 December 2026 (420dd59) and the player has not copied.
+StarGrimoire copies the files in the EV Nova session.
