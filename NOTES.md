@@ -310,3 +310,24 @@ eight and updated `www/delv/COPIES.txt`. Its `check_copies.sh` passes for
 those eight and fails on `delv-archive.js`, which grimoire changed for
 Play as on 9 December 2026 (420dd59) and the player has not copied.
 StarGrimoire copies the files in the EV Nova session.
+
+## Error messages the wording check missed (17 December 2026)
+
+The EV Nova session ran a looser search, with no condition on the word
+after the verb, and sent six sentences `wording-check.js` passes because no
+object it knows follows the verb: "a filter program this page does not
+recognize", "which this page does not decompress" (twice), "header + map
+need 286 bytes", "that file does not begin like a TrueType font" and
+"table runs past the end of the file". A search for the same shapes found
+22 more in nine files: "runs past the end" in most of them, "does not begin
+with" in the MIDI and Arsenic readers, "the catalog fails its CRC-32", "a
+DCL match reaches", "DCL stream made", "the data gave", "font has an empty
+bit image" and "that font draws with PostScript outlines". Each is now a
+label and its cause, or "is past the end". The zip message keeps
+`method 12 (bzip2)`, which `zip_check.mjs` matches.
+
+`node utilities/check.mjs` passed 10 of 10, and `--control` caught all ten
+faults. In grimoire (1.419.2) the copies check, version check, `sitx_check`,
+`cpt_check`, `zip_check`, `pict_bits_check`, `resfork_write_check` and the
+resource snapshot (still `e7a4e3583ea2`) passed. The player's four copies
+and their hashes are updated, and its `page_smoke` and `zip_smoke` passed.
