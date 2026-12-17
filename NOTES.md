@@ -331,3 +331,38 @@ faults. In grimoire (1.419.2) the copies check, version check, `sitx_check`,
 `cpt_check`, `zip_check`, `pict_bits_check`, `resfork_write_check` and the
 resource snapshot (still `e7a4e3583ea2`) passed. The player's four copies
 and their hashes are updated, and its `page_smoke` and `zip_smoke` passed.
+
+## An HFS reader (17 December 2026)
+
+`js/mac-hfs-read.js` is new, at the maintainer's request through the
+Zoombinis session: SnoidGrimoire is to open the Mac side of the Zoombinis
+CD. `readHfsVolume` reads a classic HFS volume, bare or in an Apple partition
+map, and lists every file with its path, type, creator, Finder flags, dates
+and fork lengths. A fork is read only on a call of `readData()` or
+`readRsrc()`, and a source can be `{ size, readAt }` or a Blob, so the
+101 MB CD is never read whole. On the CD, 2 MB was read before any fork. It
+is a port of cythera-workbench's `tools/hfsimage.py`. Unlike that script, it
+follows the catalog's own extents into the overflow tree too, and a partition
+map is read as the Linux kernel reads one. Grimoire has no copy, so no site's
+checks are in the way.
+
+machfs is the oracle (`~/e-z-g-zoombinis/program/venv`). A listing script and
+a comparison are in the workspace's `work/hfs-read/`, with every file's path,
+type, creator, Finder flags, fork lengths and both forks' SHA-256. There are
+no differences on the Zoombinis CD (76 files) or on four Infinite Mac system
+disks and one work disk (2,300 files), whose overflow trees have forks in more than
+three pieces. The CD's overflow tree is empty. machfs leaves the Finder's
+desktop files out of its list (Desktop DB, Desktop DF, the older Desktop),
+and the reader keeps them, since they are in the catalog. With one byte of
+one fork changed, the comparison reports it.
+
+Type and creator are decoded as Mac Roman byte for byte, not through
+`fourcc()`: the QuickTime extensions' creator starts with 0x8C ("ånd6"), and
+the `Icon\r` files have the type 0x00000000, which `fourcc()` would show as
+"?nd6" and "????". HFS Plus, an HFS Plus volume in an HFS wrapper, and MFS
+are each an error with its name.
+
+`node utilities/check.mjs` has a new part, `hfs`: a volume from
+`writeHfsImage` read back bare and in a partition map, both forks of both
+files the same. It passed 11 of 11, and `--control` caught all eleven
+faults.

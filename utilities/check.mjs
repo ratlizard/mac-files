@@ -1,7 +1,7 @@
 // What this repository can check by itself, with no game's files: every
 // file in js/ loads beside the others, as in a page, no two declare
 // the same name, and what the files write they read back. The decoders are
-// held to real archives, and to unar, by the sites that copy them (README).
+// held to real archives, and to unar, at the sites with copies of them (README).
 //
 //   node utilities/check.mjs             the checks; exit 1 if any fails
 //   node utilities/check.mjs --control   each check given a fault it must
@@ -141,6 +141,43 @@ part('powerpc', () => {
     const back = g.ppcAssemble(d.text, 0);
     const expected = (CONTROL ? w ^ 0x200000 : w) >>> 0;
     if (back >>> 0 !== expected) return d.text + ' assembled as ' + (back >>> 0).toString(16) + ', not ' + expected.toString(16);
+  }
+});
+
+// The HFS writer and reader, each the other's inverse: two files, one in a
+// folder, read back from a bare volume and from inside an Apple partition map.
+// The fault under --control is one changed byte in the expected data fork.
+const asyncPart = async (name, fn) => {
+  let why = null;
+  try { why = (await fn()) || null; } catch (e) { why = e.message; }
+  results.push({ name, why });
+};
+await asyncPart('hfs', async () => {
+  const entries = [
+    { name: 'Read Me', type: 'TEXT', creator: 'ttxt', finderFlags: 0x0100, data: sample(3000), rsrc: sample(400) },
+    { name: 'Folder', children: [{ name: 'Inner', type: 'APPL', creator: '\u00e5nd6', data: new Uint8Array(0), rsrc: sample(5000) }] },
+  ];
+  const volume = g.writeHfsImage({ volumeName: 'Check', entries });
+  const mapped = new Uint8Array(64 * 512 + volume.length);
+  const put = (at, v, n) => { for (let i = 0; i < n; i++) mapped[at + i] = (v >>> (8 * (n - 1 - i))) & 0xFF; };
+  const text = (at, s) => { for (let i = 0; i < s.length; i++) mapped[at + i] = s.charCodeAt(i); };
+  text(0, 'ER'); put(2, 512, 2);
+  text(512, 'PM'); put(516, 2, 4); put(520, 1, 4); put(524, 2, 4); text(528, 'Apple'); text(560, 'Apple_partition_map');
+  text(1024, 'PM'); put(1028, 2, 4); put(1032, 64, 4); put(1036, volume.length / 512, 4); text(1040, 'Check'); text(1072, 'Apple_HFS');
+  mapped.set(volume, 64 * 512);
+  for (const [label, image] of [['bare', volume], ['mapped', mapped]]) {
+    const v = await g.readHfsVolume(image);
+    if (v.name !== 'Check') return label + ': volume named ' + v.name;
+    if ((v.partition === null) !== (label === 'bare')) return label + ': partition ' + JSON.stringify(v.partition);
+    const read = [['Read Me'], ['Folder', 'Inner']].map(p => v.files.find(f => f.path.join(':') === p.join(':')));
+    if (read.includes(undefined) || v.files.length !== 2) return label + ': the files are ' + v.files.map(f => f.path.join(':')).join(', ');
+    const written = [entries[0], entries[1].children[0]];
+    for (let i = 0; i < 2; i++) {
+      for (const k of ['type', 'creator']) if (read[i][k] !== written[i][k]) return label + ': ' + k + ' read back as ' + read[i][k];
+      if (read[i].finderFlags !== (written[i].finderFlags || 0)) return label + ': Finder flags read back as ' + read[i].finderFlags;
+      if (!same(await read[i].readData(), i === 0 ? flip(written[i].data) : written[i].data)) return label + ': a data fork read back changed';
+      if (!same(await read[i].readRsrc(), written[i].rsrc)) return label + ': a resource fork read back changed';
+    }
   }
 });
 

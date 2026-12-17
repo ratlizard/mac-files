@@ -2,13 +2,13 @@
 
 Code for reading classic Mac files in the browser, and for writing a few of
 them. These are the files that grimoire (Cythera), StarGrimoire (EV Nova)
-and SnoidGrimoire (Zoombinis) share. Each site copies the files it uses into its `js/` folder,
+and SnoidGrimoire (Zoombinis) share. The files a site uses are copies in its `js/` folder,
 and its `utilities/copies_check.mjs` checks that each copy matches this
 repository's file byte for byte.
 
 They are classic scripts, with no `import` and no `export`. Each one defines
 globals, so a page copied to a disk still works when it is double-clicked.
-`mac-bytes.js` loads first, and each file's header lists what else it needs.
+`mac-bytes.js` loads first, and what else each file needs is in its header.
 
 | file | what |
 |---|---|
@@ -26,6 +26,7 @@ globals, so a page copied to a disk still works when it is double-clicked.
 | `mac-vise.js` | Installer VISE 3 installers, and the DEFLATE inflater the others use |
 | `mac-installshield.js` | InstallShield 3's `data.z` and PKWARE's implode |
 | `mac-hfs.js` | an HFS disk image written, both forks, for an emulator to mount |
+| `mac-hfs-read.js` | an HFS volume read, bare or in an Apple partition map (a CD), with each file's type, creator, Finder flags and both forks, a fork only on request |
 | `mac-pef.js` | a PowerPC program, with its sections, imports, exports and routines |
 | `mac-ppc.js`, `mac-ppc-asm.js` | PowerPC instructions read, in LLVM's spelling, and written |
 | `mac-qtmusic.js` | QuickTime Musical Instruments read, and a QTMA tune played through them |
