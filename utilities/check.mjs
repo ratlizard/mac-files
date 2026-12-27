@@ -41,7 +41,7 @@ part('names', () => {
   return bad.length ? 'not named on the first line (' + bad.join(', ') + ')' : null;
 });
 
-// No top-level name in two files: in a page they are all classic scripts,
+// Each top-level name is in one file only: in a page they are all classic scripts,
 // so the second would silently replace the first.
 part('one name, one file', () => {
   const seen = new Map(), clash = [];
