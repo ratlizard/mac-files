@@ -388,3 +388,6 @@ to a beat and for a number of more than four bytes. The time of a note was
 infinity, or so large that the rest before it was a loop without an end in
 `qtmaWrite`. The 44 MIDI files of `~/cythera-music` are imported with the
 same result, and grimoire's `midi_import_check` has a case for each error.
+
+`js/mac-rsrc-types.js` has "1 entry" for the jump table of a `CODE` 0 with one
+entry. It was "1 entries".
