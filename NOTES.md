@@ -382,3 +382,9 @@ now. In grimoire, `sitx_check` has a case for it, and the other cases there
 pass with the same forks as `unar`. The same test with damaged files found
 nothing in the readers of BinHex, StuffIt, zip, Compact Pro, Installer VISE,
 HFS and resource forks.
+
+`js/mac-qtmusic.js` has two errors more in `midiRead`, for a file of 0 ticks
+to a beat and for a number of more than four bytes. The time of a note was
+infinity, or so large that the rest before it was a loop without an end in
+`qtmaWrite`. The 44 MIDI files of `~/cythera-music` are imported with the
+same result, and grimoire's `midi_import_check` has a case for each error.
