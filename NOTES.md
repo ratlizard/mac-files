@@ -366,3 +366,19 @@ are each an error with its name.
 `writeHfsImage` read back bare and in a partition map, both forks of both
 files the same. It passed 11 of 11, and `--control` caught all eleven
 faults.
+
+## StuffIt X: a damaged length is an error, not a loop (28 December 2026)
+
+In `js/mac-stuffitx.js` a position is a count of bits, and the shifts in
+JavaScript are of 32 bits. A length of 512 MB in a damaged file was therefore
+a jump back to the start of the file. One damaged copy of an add-on of 12 KB
+took 55 seconds to end in an error, with the page stopped. `sitxSkip` and
+`sitxSeek` give an error now for a place past the end, and so do a fork's
+number past any count the file could hold and a stream with a bad length.
+
+XADMaster, the source of the port, has positions of 64 bits and is without this
+fault. Of 9,000 damaged copies of three add-ons, the slowest is half a second
+now. In grimoire, `sitx_check` has a case for it, and the other cases there
+pass with the same forks as `unar`. The same test with damaged files found
+nothing in the readers of BinHex, StuffIt, zip, Compact Pro, Installer VISE,
+HFS and resource forks.
